@@ -1,0 +1,571 @@
+<!doctype html><html lang="en" dir="rtl" class="translated-ltr"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Black and White Holes — History and Differences</title>
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --card: #0f1724;
+            --muted: #9aa4b2;
+            --accent: #ff6b6b;
+            --glass: rgba(255, 255, 255, 0.04)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: "Cairo", system-ui, Segoe UI, Roboto, Helvetica, Arial;
+            color: #e6eef6;
+            background: radial-gradient(circle at 50% 20%, #101524, #05060a 80%);
+            -webkit-font-smoothing: antialiased;
+            direction: rtl;
+            overflow-x: hidden
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 36px auto;
+            padding: 24px
+        }
+
+        header {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-direction: row-reverse
+        }
+
+        .logo {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background: radial-gradient(circle at 30% 30%, #ffd7a8, #ff6b6b 45%, #3b3f83 85%);
+            box-shadow: 0 6px 30px rgba(0, 0, 0, .6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #091025;
+            font-weight: 700;
+            animation: pulse 4s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.1)
+            }
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(20px, 3.6vw, 34px)
+        }
+
+        p.lead {
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 22px;
+            margin-top: 22px
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 14px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(6px);
+            animation: fadeIn 1.2s ease both
+        }
+
+        .hero .visual {
+            height: 280px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #02030c 20%, transparent 70%)
+        }
+
+        .disk {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: rotate 10s linear infinite
+        }
+
+        .disk::before {
+            content: "";
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: .8;
+            background: conic-gradient(from 200deg, #ff9a9a, transparent 20%, rgba(255, 200, 120, .12) 40%, transparent 60%)
+        }
+
+        .singularity {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #000, #020205 60%, rgba(0, 0, 0, 0.85));
+            box-shadow: 0 0 50px 20px rgba(0, 0, 0, 0.7);
+            animation: float 6s ease-in-out infinite
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            overflow: hidden;
+            z-index: 0
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg)
+            }
+
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-14px)
+            }
+
+            100% {
+                transform: translateY(0)
+            }
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .2
+            }
+        }
+
+        h2 {
+            margin: 6px 0 12px
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .event {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            flex-direction: row-reverse;
+            animation: fadeInUp 1s ease both
+        }
+
+        .dot {
+            min-width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-top: 6px
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 0.95rem
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0
+            }
+
+            to {
+                opacity: 1
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        aside {
+            position: sticky;
+            top: 24px
+        }
+
+        .compare {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .pill {
+            padding: 8px 10px;
+            border-radius: 999px;
+            background: var(--glass);
+            font-weight: 600;
+            animation: fadeIn 1.5s ease-in-out both
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            text-align: right
+        }
+
+        th {
+            font-weight: 700
+        }
+
+        footer {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: .9rem;
+            text-align: center
+        }
+
+        @media (max-width:980px) {
+            main {
+                grid-template-columns: 1fr
+            }
+
+            aside {
+                position: relative;
+                top: auto
+            }
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #fff;
+            transition: background .3s, transform .2s
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.05)
+        }
+
+        .particles {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: shoot 2s linear forwards
+        }
+
+        @keyframes shoot {
+            from {
+                transform: translate(0, 0) scale(1);
+                opacity: 1
+            }
+
+            to {
+                transform: translate(var(--x), var(--y)) scale(0.2);
+                opacity: 0
+            }
+        }
+    </style>
+<link type="text/css" rel="stylesheet" charset="UTF-8" href="https://www.gstatic.com/_/translate_http/_/ss/k=translate_http.tr.pgV-E-68K-A.L.W.O/am=AMA/d=0/rs=AN8SPfo2HeflihKMbfgwV84pq3lzEm8ziw/m=el_main_css"></head>
+
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Black Holes — Their History and How They Differ from White Holes</font></font></h1>
+                <p class="lead"></p>
+            </div>
+        </header>
+
+        <main>
+            <section class="card hero">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-direction:row-reverse">
+                    <div>
+                        <h2><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">What is a black hole?</font></font></h2>
+                        <p class="muted"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">A region of spacetime with such strong gravity that neither light nor anything else can escape past the event horizon.</font></font></p>
+                    </div>
+                    <div class="toggle">
+                        <button class="btn" id="downloadBtn" fdprocessedid="6i1zvb"></button>
+                        <button class="btn" id="copyBtn" fdprocessedid="vf7k3"></button>
+                    </div>
+                </div>
+
+                <div class="visual">
+                    <div class="stars" id="stars"><div class="star" style="left: 84.0482%; top: 27.0024%; animation-duration: 4.7568s;"></div><div class="star" style="left: 69.5189%; top: 48.0405%; animation-duration: 3.7137s;"></div><div class="star" style="left: 98.6683%; top: 72.9869%; animation-duration: 3.10201s;"></div><div class="star" style="left: 30.5629%; top: 5.36454%; animation-duration: 3.34354s;"></div><div class="star" style="left: 46.5201%; top: 93.9166%; animation-duration: 2.20807s;"></div><div class="star" style="left: 66.8578%; top: 7.20459%; animation-duration: 3.39219s;"></div><div class="star" style="left: 10.3318%; top: 2.21026%; animation-duration: 2.33662s;"></div><div class="star" style="left: 64.528%; top: 80.9126%; animation-duration: 3.44528s;"></div><div class="star" style="left: 72.6117%; top: 1.48213%; animation-duration: 3.16541s;"></div><div class="star" style="left: 56.8825%; top: 3.74987%; animation-duration: 4.06266s;"></div><div class="star" style="left: 93.7689%; top: 15.9323%; animation-duration: 2.29391s;"></div><div class="star" style="left: 89.3668%; top: 65.6737%; animation-duration: 4.94758s;"></div><div class="star" style="left: 91.2516%; top: 71.9682%; animation-duration: 2.45003s;"></div><div class="star" style="left: 33.0198%; top: 95.3897%; animation-duration: 2.1878s;"></div><div class="star" style="left: 70.0822%; top: 74.3047%; animation-duration: 4.92658s;"></div><div class="star" style="left: 88.64%; top: 87.4733%; animation-duration: 4.0412s;"></div><div class="star" style="left: 86.341%; top: 75.1253%; animation-duration: 2.95887s;"></div><div class="star" style="left: 95.5207%; top: 67.287%; animation-duration: 2.70159s;"></div><div class="star" style="left: 82.5122%; top: 67.1365%; animation-duration: 3.71405s;"></div><div class="star" style="left: 63.835%; top: 29.4422%; animation-duration: 2.26099s;"></div><div class="star" style="left: 98.4665%; top: 17.2014%; animation-duration: 3.65074s;"></div><div class="star" style="left: 51.756%; top: 38.1283%; animation-duration: 2.66736s;"></div><div class="star" style="left: 72.8777%; top: 13.2048%; animation-duration: 3.90369s;"></div><div class="star" style="left: 61.7707%; top: 11.0681%; animation-duration: 4.27986s;"></div><div class="star" style="left: 78.3493%; top: 34.6062%; animation-duration: 4.07774s;"></div><div class="star" style="left: 26.3919%; top: 69.4942%; animation-duration: 3.44406s;"></div><div class="star" style="left: 67.8356%; top: 33.0093%; animation-duration: 4.18017s;"></div><div class="star" style="left: 10.2382%; top: 67.295%; animation-duration: 4.94386s;"></div><div class="star" style="left: 11.2284%; top: 92.8327%; animation-duration: 3.78304s;"></div><div class="star" style="left: 4.83099%; top: 75.6471%; animation-duration: 2.62498s;"></div><div class="star" style="left: 79.5316%; top: 96.8456%; animation-duration: 4.17117s;"></div><div class="star" style="left: 73.0808%; top: 88.7841%; animation-duration: 2.8294s;"></div><div class="star" style="left: 88.8057%; top: 38.6623%; animation-duration: 2.24967s;"></div><div class="star" style="left: 11.7889%; top: 16.4264%; animation-duration: 3.4131s;"></div><div class="star" style="left: 41.9616%; top: 4.43741%; animation-duration: 4.99271s;"></div><div class="star" style="left: 81.7903%; top: 31.2377%; animation-duration: 3.95081s;"></div><div class="star" style="left: 62.0427%; top: 58.0885%; animation-duration: 4.48154s;"></div><div class="star" style="left: 1.53258%; top: 76.3132%; animation-duration: 2.28875s;"></div><div class="star" style="left: 89.082%; top: 83.9923%; animation-duration: 3.79289s;"></div><div class="star" style="left: 3.79498%; top: 62.4758%; animation-duration: 3.35698s;"></div><div class="star" style="left: 78.8704%; top: 81.0515%; animation-duration: 3.6764s;"></div><div class="star" style="left: 14.0136%; top: 57.4839%; animation-duration: 2.1785s;"></div><div class="star" style="left: 40.6383%; top: 52.5038%; animation-duration: 4.43447s;"></div><div class="star" style="left: 86.4052%; top: 34.0175%; animation-duration: 4.89072s;"></div><div class="star" style="left: 64.8661%; top: 71.9702%; animation-duration: 2.59044s;"></div><div class="star" style="left: 91.0198%; top: 71.8655%; animation-duration: 2.29045s;"></div><div class="star" style="left: 37.2867%; top: 71.4146%; animation-duration: 3.90258s;"></div><div class="star" style="left: 48.8071%; top: 93.2799%; animation-duration: 2.0583s;"></div><div class="star" style="left: 21.6702%; top: 69.9329%; animation-duration: 4.93507s;"></div><div class="star" style="left: 64.5132%; top: 72.4739%; animation-duration: 2.78058s;"></div><div class="star" style="left: 47.5416%; top: 53.9758%; animation-duration: 4.15231s;"></div><div class="star" style="left: 78.1408%; top: 0.644642%; animation-duration: 4.29769s;"></div><div class="star" style="left: 12.5821%; top: 34.8042%; animation-duration: 3.12707s;"></div><div class="star" style="left: 81.0645%; top: 86.7886%; animation-duration: 2.95903s;"></div><div class="star" style="left: 9.04324%; top: 39.3791%; animation-duration: 3.29096s;"></div><div class="star" style="left: 70.408%; top: 1.71369%; animation-duration: 3.72241s;"></div><div class="star" style="left: 11.0401%; top: 17.0621%; animation-duration: 4.89393s;"></div><div class="star" style="left: 35.8961%; top: 86.0396%; animation-duration: 4.64179s;"></div><div class="star" style="left: 64.011%; top: 81.5214%; animation-duration: 4.25668s;"></div><div class="star" style="left: 50.6386%; top: 98.4067%; animation-duration: 2.74926s;"></div><div class="star" style="left: 21.5742%; top: 71.372%; animation-duration: 3.33081s;"></div><div class="star" style="left: 67.5448%; top: 50.7939%; animation-duration: 4.76739s;"></div><div class="star" style="left: 17.7149%; top: 70.5171%; animation-duration: 3.11238s;"></div><div class="star" style="left: 28.7784%; top: 9.49723%; animation-duration: 2.44182s;"></div><div class="star" style="left: 46.2411%; top: 48.8923%; animation-duration: 2.7544s;"></div><div class="star" style="left: 36.4951%; top: 18.5828%; animation-duration: 2.06104s;"></div><div class="star" style="left: 16.6534%; top: 64.3087%; animation-duration: 4.89461s;"></div><div class="star" style="left: 98.1818%; top: 69.7381%; animation-duration: 4.64886s;"></div><div class="star" style="left: 55.6992%; top: 48.0681%; animation-duration: 2.43179s;"></div><div class="star" style="left: 44.3744%; top: 43.4285%; animation-duration: 4.92625s;"></div><div class="star" style="left: 80.7343%; top: 14.2288%; animation-duration: 2.41147s;"></div><div class="star" style="left: 28.4185%; top: 46.0273%; animation-duration: 2.17676s;"></div><div class="star" style="left: 77.6867%; top: 61.8267%; animation-duration: 4.40874s;"></div><div class="star" style="left: 90.7925%; top: 66.1285%; animation-duration: 2.45104s;"></div><div class="star" style="left: 79.8985%; top: 76.4922%; animation-duration: 3.18726s;"></div><div class="star" style="left: 22.934%; top: 76.5284%; animation-duration: 2.90475s;"></div><div class="star" style="left: 52.6359%; top: 80.3165%; animation-duration: 3.93935s;"></div><div class="star" style="left: 30.3329%; top: 34.2586%; animation-duration: 4.44454s;"></div><div class="star" style="left: 33.7244%; top: 36.8869%; animation-duration: 3.66394s;"></div><div class="star" style="left: 74.744%; top: 79.8624%; animation-duration: 2.10916s;"></div><div class="star" style="left: 0.940313%; top: 69.7554%; animation-duration: 3.69536s;"></div><div class="star" style="left: 1.84175%; top: 32.0006%; animation-duration: 2.1017s;"></div><div class="star" style="left: 99.5602%; top: 48.0511%; animation-duration: 2.50973s;"></div><div class="star" style="left: 50.7009%; top: 3.89442%; animation-duration: 2.86032s;"></div><div class="star" style="left: 2.70559%; top: 22.4195%; animation-duration: 2.18463s;"></div><div class="star" style="left: 87.6674%; top: 83.3147%; animation-duration: 4.4942s;"></div><div class="star" style="left: 96.3181%; top: 72.6817%; animation-duration: 2.47524s;"></div><div class="star" style="left: 36.5924%; top: 27.5758%; animation-duration: 2.49314s;"></div><div class="star" style="left: 65.6072%; top: 51.1477%; animation-duration: 2.52823s;"></div><div class="star" style="left: 78.7157%; top: 79.0794%; animation-duration: 2.19609s;"></div><div class="star" style="left: 98.4552%; top: 61.1218%; animation-duration: 3.8436s;"></div><div class="star" style="left: 14.0653%; top: 72.9428%; animation-duration: 3.44615s;"></div><div class="star" style="left: 52.0554%; top: 22.2455%; animation-duration: 3.55247s;"></div><div class="star" style="left: 34.1742%; top: 71.6927%; animation-duration: 4.16626s;"></div><div class="star" style="left: 58.6366%; top: 90.2666%; animation-duration: 4.71356s;"></div><div class="star" style="left: 95.7984%; top: 73.0264%; animation-duration: 2.84891s;"></div><div class="star" style="left: 42.8696%; top: 28.0615%; animation-duration: 3.74379s;"></div><div class="star" style="left: 78.5308%; top: 6.59197%; animation-duration: 3.48372s;"></div><div class="star" style="left: 5.12246%; top: 32.7214%; animation-duration: 4.1611s;"></div><div class="star" style="left: 4.71932%; top: 22.4596%; animation-duration: 3.17978s;"></div><div class="star" style="left: 66.2517%; top: 7.50806%; animation-duration: 4.47333s;"></div><div class="star" style="left: 73.8869%; top: 87.2118%; animation-duration: 2.87311s;"></div><div class="star" style="left: 86.7662%; top: 18.4051%; animation-duration: 3.00252s;"></div><div class="star" style="left: 36.0007%; top: 33.8385%; animation-duration: 4.10838s;"></div><div class="star" style="left: 77.0934%; top: 10.6415%; animation-duration: 3.87647s;"></div><div class="star" style="left: 54.5868%; top: 8.8202%; animation-duration: 3.23329s;"></div><div class="star" style="left: 3.71576%; top: 50.1611%; animation-duration: 2.91898s;"></div><div class="star" style="left: 93.2392%; top: 28.9385%; animation-duration: 4.09771s;"></div><div class="star" style="left: 54.6277%; top: 79.7946%; animation-duration: 4.43801s;"></div><div class="star" style="left: 80.5188%; top: 8.12562%; animation-duration: 4.28228s;"></div><div class="star" style="left: 61.18%; top: 90.8089%; animation-duration: 4.46403s;"></div><div class="star" style="left: 71.1849%; top: 97.2569%; animation-duration: 4.79247s;"></div><div class="star" style="left: 23.5714%; top: 75.3234%; animation-duration: 3.98199s;"></div><div class="star" style="left: 98.8626%; top: 48.0244%; animation-duration: 2.84802s;"></div><div class="star" style="left: 42.1519%; top: 62.0679%; animation-duration: 3.75491s;"></div><div class="star" style="left: 68.9625%; top: 15.4518%; animation-duration: 3.74988s;"></div><div class="star" style="left: 74.0759%; top: 31.8271%; animation-duration: 3.22344s;"></div><div class="star" style="left: 1.71463%; top: 73.1486%; animation-duration: 4.12771s;"></div><div class="star" style="left: 86.0448%; top: 48.7571%; animation-duration: 4.87873s;"></div><div class="star" style="left: 77.3044%; top: 96.7534%; animation-duration: 4.08173s;"></div><div class="star" style="left: 36.9251%; top: 90.3511%; animation-duration: 2.87542s;"></div><div class="star" style="left: 6.14277%; top: 95.3232%; animation-duration: 4.64857s;"></div><div class="star" style="left: 27.1046%; top: 40.8811%; animation-duration: 2.71465s;"></div><div class="star" style="left: 53.6095%; top: 78.1796%; animation-duration: 2.17927s;"></div><div class="star" style="left: 41.4369%; top: 48.8134%; animation-duration: 4.30915s;"></div><div class="star" style="left: 65.0953%; top: 39.8711%; animation-duration: 3.52587s;"></div><div class="star" style="left: 53.5856%; top: 93.931%; animation-duration: 2.0796s;"></div><div class="star" style="left: 97.6059%; top: 47.6071%; animation-duration: 2.96182s;"></div><div class="star" style="left: 29.0974%; top: 71.5389%; animation-duration: 3.63873s;"></div><div class="star" style="left: 4.8445%; top: 68.9872%; animation-duration: 3.07128s;"></div><div class="star" style="left: 27.8695%; top: 86.8047%; animation-duration: 3.82327s;"></div><div class="star" style="left: 85.6881%; top: 11.8883%; animation-duration: 3.75608s;"></div><div class="star" style="left: 55.1177%; top: 0.772847%; animation-duration: 2.07235s;"></div><div class="star" style="left: 49.5259%; top: 44.6705%; animation-duration: 2.6654s;"></div><div class="star" style="left: 12.7093%; top: 62.2187%; animation-duration: 4.36198s;"></div><div class="star" style="left: 71.0066%; top: 40.4166%; animation-duration: 4.48428s;"></div><div class="star" style="left: 3.91931%; top: 85.2313%; animation-duration: 2.29603s;"></div><div class="star" style="left: 32.3112%; top: 31.3165%; animation-duration: 2.37081s;"></div><div class="star" style="left: 36.5183%; top: 79.4916%; animation-duration: 2.60646s;"></div><div class="star" style="left: 28.3171%; top: 58.6726%; animation-duration: 3.36331s;"></div><div class="star" style="left: 8.24988%; top: 47.672%; animation-duration: 3.98899s;"></div><div class="star" style="left: 18.3184%; top: 70.725%; animation-duration: 3.58466s;"></div><div class="star" style="left: 63.4095%; top: 5.60044%; animation-duration: 4.20314s;"></div><div class="star" style="left: 38.1787%; top: 99.9343%; animation-duration: 4.9811s;"></div><div class="star" style="left: 50.8969%; top: 41.8559%; animation-duration: 2.69348s;"></div><div class="star" style="left: 98.9285%; top: 45.4575%; animation-duration: 2.15412s;"></div><div class="star" style="left: 67.7723%; top: 49.0471%; animation-duration: 2.56565s;"></div><div class="star" style="left: 38.3831%; top: 32.8628%; animation-duration: 4.71196s;"></div><div class="star" style="left: 61.6948%; top: 45.9953%; animation-duration: 4.14401s;"></div><div class="star" style="left: 98.4499%; top: 32.1481%; animation-duration: 2.77807s;"></div><div class="star" style="left: 37.1456%; top: 61.842%; animation-duration: 2.25519s;"></div><div class="star" style="left: 18.7074%; top: 95.0766%; animation-duration: 4.08354s;"></div><div class="star" style="left: 12.4494%; top: 67.1759%; animation-duration: 4.0821s;"></div><div class="star" style="left: 22.8047%; top: 19.957%; animation-duration: 2.18024s;"></div><div class="star" style="left: 88.0858%; top: 18.6888%; animation-duration: 4.47463s;"></div><div class="star" style="left: 3.31161%; top: 91.0472%; animation-duration: 2.61417s;"></div><div class="star" style="left: 94.2142%; top: 64.5863%; animation-duration: 4.84573s;"></div><div class="star" style="left: 35.7085%; top: 61.6716%; animation-duration: 3.26916s;"></div><div class="star" style="left: 14.8127%; top: 41.6962%; animation-duration: 4.27871s;"></div><div class="star" style="left: 27.3638%; top: 91.0307%; animation-duration: 3.54598s;"></div></div>
+                    <div class="disk"></div>
+                    <div class="singularity" title="Horizon and uniqueness"></div>
+                </div>
+
+                <h3 style="margin-top:14px"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Quick Facts</font></font></h3>
+                <ul style="margin:6px 18px 0 0;color:var(--muted)">
+                    <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Event horizon: the boundary that cannot be crossed.</font></font></li>
+                    <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Singularity: General relativity predicts infinite density.</font></font></li>
+                    <li><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">They are observed through vortex disks and gravitational waves.</font></font></li>
+                </ul>
+
+                <h3 style="margin-top:14px"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">famous black holes</font></font></h3>
+                <div class="row" style="gap:8px;margin-top:8px">
+                    <span class="pill"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Sagittarius A*</font></font></span>
+                    <span class="pill"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">M87* (first direct image)</font></font></span>
+                    <span class="pill"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">LIGO/Virgo mergers</font></font></span>
+                </div>
+
+                <h3 style="margin-top:18px"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Timeline</font></font></h3>
+                <div class="timeline">
+                    <div class="event">
+                        <div class="dot"></div>
+                        <div><strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">1784</font></font></strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"> — John Mitchell proposes the idea of ​​"dark stars."</font></font></div>
+                    </div>
+                    <div class="event">
+                        <div class="dot"></div>
+                        <div><strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">1916</font></font></strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"> — Karl Schwarzschild solves Einstein's equations.</font></font></div>
+                    </div>
+                    <div class="event">
+                        <div class="dot"></div>
+                        <div><strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">1974</font></font></strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"> — Stephen Hawking predicts the radiation of black holes.</font></font></div>
+                    </div>
+                    <div class="event">
+                        <div class="dot"></div>
+                        <div><strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">2015</font></font></strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"> — Gravitational waves detected from merging black holes.</font></font></div>
+                    </div>
+                    <div class="event">
+                        <div class="dot"></div>
+                        <div><strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">2019</font></font></strong><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;"> — First direct image of a black hole (M87*).</font></font></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <aside>
+                <div class="card compare">
+                    <h2><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Black hole vs. white hole</font></font></h2>
+                    <p class="muted"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">A white hole is the theoretical opposite of a black hole: it blocks entry and allows only exit. It has never been observed and is considered unstable.</font></font></p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Feature</font></font></th>
+                                <th><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">black hole</font></font></th>
+                                <th><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">white hole</font></font></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">limit</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Nothing comes out</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Nothing goes in</font></font></td>
+                            </tr>
+                            <tr>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Watching</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Indirectly observed</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Never spotted</font></font></td>
+                            </tr>
+                            <tr>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">the heat</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Hawking radiation</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">unstable</font></font></td>
+                            </tr>
+                            <tr>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Formation</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">stellar collapse</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">There is no known mechanism.</font></font></td>
+                            </tr>
+                            <tr>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">the situation</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Theoretically supported and observed</font></font></td>
+                                <td><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">Math solution only</font></font></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                        <button class="btn" id="bhBtn" fdprocessedid="equa6a"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">approaching a black hole</font></font></button>
+                        <button class="btn" id="whBtn" fdprocessedid="rdenek"><font dir="auto" style="vertical-align: inherit;"><font dir="auto" style="vertical-align: inherit;">approaching a white hole</font></font></button>
+                    </div>
+                    <div id="result" style="margin-top:12px;color:var(--muted)">عند الاقتراب من ثقب أسود: يتمدد الزمن ظاهرياً ويتحول الضوء إلى الأحمر. بالداخل، قوى المد والجزر قد تسحق الأجسام.</div>
+
+                    <div class="particles" id="particles"></div>
+
+                </div>
+            </aside>
+        </main>
+
+
+    </div>
+
+    <script>
+        const result = document.getElementById('result');
+        const particles = document.getElementById('particles');
+
+        document.getElementById('bhBtn').addEventListener('click', () => {
+            result.textContent = 'عند الاقتراب من ثقب أسود: يتمدد الزمن ظاهرياً ويتحول الضوء إلى الأحمر. بالداخل، قوى المد والجزر قد تسحق الأجسام.';
+            particles.innerHTML = '';
+        });
+
+        document.getElementById('whBtn').addEventListener('click', () => {
+            result.textContent = 'عند الاقتراب من ثقب أبيض: يطلق طاقة وجسيمات للخارج بشكل عنيف، ولا يمكن الدخول إليه.';
+            spawnParticles();
+        });
+
+        function spawnParticles() {
+            particles.innerHTML = '';
+            for (let i = 0; i < 40; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const angle = Math.random() * 2 * Math.PI;
+                const dist = 150 + Math.random() * 150;
+                p.style.setProperty('--x', `${Math.cos(angle) * dist}px`);
+                p.style.setProperty('--y', `${Math.sin(angle) * dist}px`);
+                p.style.left = '50%'; p.style.top = '50%';
+                particles.appendChild(p);
+            }
+        }
+
+        // نجوم خلفية
+        const stars = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 100 + '%';
+            s.style.animationDuration = (2 + Math.random() * 3) + 's';
+            stars.appendChild(s);
+        }
+
+        // تحميل الصفحة كملف HTML
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const html = '<!doctype html>' + document.documentElement.outerHTML;
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'black-hole-vs-white-hole-ar.html';
+            document.body.appendChild(a); a.click(); a.remove();
+            URL.revokeObjectURL(url);
+        });
+
+        // 
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            try {
+                const html = '<!doctype html>' + document.documentElement.outerHTML;
+                await navigator.clipboard.writeText(html);
+                alert('تم نسخ كود HTML — الصقه واحفظه كملف .html');
+            } catch (e) {
+                alert('فشل النسخ — استخدم زر التحميل بدلاً من ذلك.');
+            }
+        });
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script><div id="goog-gt-tt" class="VIpgJd-yAWNEb-L7lbkb skiptranslate" style="border-radius: 12px; margin: 0 0 0 -23px; padding: 0; font-family: 'Google Sans', Arial, sans-serif;" data-id=""><div id="goog-gt-vt" class="VIpgJd-yAWNEb-hvhgNd"><div class="VIpgJd-yAWNEb-hvhgNd-Ud7fr"><img src="https://fonts.gstatic.com/s/i/productlogos/translate/v14/24px.svg" width="24" height="24" alt=""><div class=" VIpgJd-yAWNEb-hvhgNd-IuizWc-i3jM8c " dir="ltr">Original text</div></div><div class="VIpgJd-yAWNEb-hvhgNd-k77Iif"><div id="goog-gt-original-text" class="VIpgJd-yAWNEb-nVMfcd-fmcmS VIpgJd-yAWNEb-hvhgNd-axAV1"></div></div><div class="VIpgJd-yAWNEb-hvhgNd-N7Eqid ltr"><div class="VIpgJd-yAWNEb-hvhgNd-N7Eqid-B7I4Od ltr" dir="ltr"><div class="VIpgJd-yAWNEb-hvhgNd-UTujCb">Rate this translation</div><div class="VIpgJd-yAWNEb-hvhgNd-eO9mKe">Your feedback will be used to help improve Google Translate</div></div><div class="VIpgJd-yAWNEb-hvhgNd-xgov5 ltr"><button id="goog-gt-thumbUpButton" type="button" class="VIpgJd-yAWNEb-hvhgNd-bgm6sf" title="Good translation" aria-label="Good translation" aria-pressed="false"><span id="goog-gt-thumbUpIcon"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M21 7h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 0S7.08 6.85 7 7H2v13h16c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V9c0-1.1-.9-2-2-2zM7 18H4V9h3v9zm14-7l-3 7H9V8l4.34-4.34L12 9h9v2z"></path></svg></span><span id="goog-gt-thumbUpIconFilled"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M21 7h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 0S7.08 6.85 7 7v13h11c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73V9c0-1.1-.9-2-2-2zM5 7H1v13h4V7z"></path></svg></span></button><button id="goog-gt-thumbDownButton" type="button" class="VIpgJd-yAWNEb-hvhgNd-bgm6sf" title="Poor translation" aria-label="Poor translation" aria-pressed="false"><span id="goog-gt-thumbDownIcon"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M3 17h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 24s7.09-6.85 7.17-7h5V4H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2zM17 6h3v9h-3V6zM3 13l3-7h9v10l-4.34 4.34L12 15H3v-2z"></path></svg></span><span id="goog-gt-thumbDownIconFilled"><svg width="24" height="24" viewBox="0 0 24 24" focusable="false" class="VIpgJd-yAWNEb-hvhgNd-THI6Vb NMm5M"><path d="M3 17h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 24s7.09-6.85 7.17-7V4H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2zm16 0h4V4h-4v13z"></path></svg></span></button></div></div><div id="goog-gt-votingHiddenPane" class="VIpgJd-yAWNEb-hvhgNd-aXYTce"><form id="goog-gt-votingForm" action="//translate.googleapis.com/translate_voting?client=te_lib" method="post" target="votingFrame" class="VIpgJd-yAWNEb-hvhgNd-aXYTce"><input type="text" name="sl" id="goog-gt-votingInputSrcLang"><input type="text" name="tl" id="goog-gt-votingInputTrgLang"><input type="text" name="query" id="goog-gt-votingInputSrcText"><input type="text" name="gtrans" id="goog-gt-votingInputTrgText"><input type="text" name="vote" id="goog-gt-votingInputVote"></form><iframe name="votingFrame" frameborder="0"></iframe></div></div></div>
+
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
